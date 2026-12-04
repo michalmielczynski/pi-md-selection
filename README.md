@@ -42,6 +42,17 @@ cp md-selection.ts ~/.pi/agent/extensions/
 
 Pi ładuje `~/.pi/agent/extensions/*.ts` automatycznie przy starcie sesji.
 
+### Jako pakiet pi (z GitHuba)
+
+```bash
+pi install git:github.com/michalmielczynski/pi-md-selection
+```
+
+Deklaracja ląduje w `~/.pi/agent/settings.json` (`packages`), a pi odświeża
+klon przy starcie lub `/reload`. Uwaga: schemat to `git:` (albo `https://…`),
+**nie** `gh:` — `gh:` jest traktowany jako ścieżka lokalna i daje
+`Error: Path does not exist`.
+
 ## Jak to działa (gdzie się wpiąć)
 
 Auto-kopiowanie po zaznaczeniu w `pi-tui` (`tui-alt-screen.js`) przechodzi przez
