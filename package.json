@@ -1,0 +1,18 @@
+{
+  "name": "pi-md-selection",
+  "version": "1.0.0",
+  "description": "pi extension: selection copies as clean Markdown (de-wrap, gutter, lists, tables)",
+  "keywords": ["pi-package", "pi-extension", "markdown", "clipboard", "selection"],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/michalmielczynski/pi-md-selection.git"
+  },
+  "pi": {
+    "extensions": ["./md-selection.ts"]
+  },
+  "files": ["md-selection.ts", "README.md", "LICENSE"],
+  "peerDependencies": {
+    "@earendil-works/pi-coding-agent": "*"
+  }
+}
