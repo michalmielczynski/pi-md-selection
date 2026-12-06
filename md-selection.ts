@@ -160,9 +160,16 @@ function installPatch(tui: TUI): void {
   // brak jej w typach .d.ts (pi-tui eksponuje tylko copyActiveSelectionToClipboard);
   // rzut ujawnia ją + pozwala powiesić symbol idempotencji na instancji.
   const t = tui as unknown as Record<symbol, boolean | undefined> & {
-    copyTextToClipboard(text: string): Promise<boolean>;
+    copyTextToClipboard?(text: string): Promise<boolean>;
   };
   if (t[PATCHED]) return; // idempotentne: /reload nie zawija metody po raz drugi
+  // Pi 1.8.0 podaje fabryce widgetu Proxy żywego renderera (tui-renderer.js
+  // createInteractiveTuiReference). TuiMainScreen nie ma copyTextToClipboard —
+  // metoda jest tylko na TuiAltScreen (pi-tui tui-alt-screen.js:1250) — więc
+  // bez guarda undefined.bind() wywraca session_start. W trybie głównym
+  // pi nie przechwytuje kopiowania zaznaczenia, więc czekananie jest poprawne;
+  // przełączenie na tryb alternatywny ponownie emituje session_start i podpinamy się wtedy.
+  if (typeof t.copyTextToClipboard !== "function") return;
   const orig = t.copyTextToClipboard.bind(t);
   t.copyTextToClipboard = async (text: string): Promise<boolean> => orig(cleanMarkdown(text));
   t[PATCHED] = true;
